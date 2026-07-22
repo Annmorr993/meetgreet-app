@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Meet & Greet</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --border: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .profile-pic-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--accent), #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .offer-card {
+            background: var(--bg-input);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border);
+        }
+
+        .offer-card.selected {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .offer-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: var(--accent);
+            color: var(--bg-main);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .offer-tier {
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .offer-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .offer-features {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .offer-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .offer-features li::before {
+            content: '★';
+            color: var(--accent);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .summary-box {
+            background: var(--bg-input);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px dashed var(--border);
+        }
+
+        .total-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .pay-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: var(--bg-main);
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <section class="hero">
+            <div class="profile-pic-container">
+                <img id="profileImg" src="/static/profile.jpg" alt="Creator Profile" onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+            </div>
+            <h1>Let's Meet & Greet!</h1>
+            <p>Welcome to my exclusive fan experience. Choose your package below, fill in your details, and let's make some unforgettable memories together!</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><span>1.</span> Choose Your Experience</h2>
+            <div class="offers-grid">
+                <div class="offer-card" data-price="500" data-tier="Silver Fan">
+                    <div class="offer-tier">Silver Fan</div>
+                    <div class="offer-price">$500</div>
+                    <ul class="offer-features">
+                        <li>Group Photo Opportunity</li>
+                        <li>1-on-1 Quick Chat (2 mins)</li>
+                        <li>Digital Certificate</li>
+                    </ul>
+                </div>
+                <div class="offer-card selected" data-price="1000" data-tier="Gold VIP">
+                    <div class="offer-tier">Gold VIP</div>
+                    <div class="offer-price">$1,000</div>
+                    <ul class="offer-features">
+                        <li>Priority Entry</li>
+                        <li>Personalized Signed Merch</li>
+                        <li>1-on-1 Chat (5 mins)</li>
+                        <li>Exclusive Digital Wallpaper</li>
+                    </ul>
+                </div>
+                <div class="offer-card" data-price="5000" data-tier="Platinum Ultimate">
+                    <div class="offer-tier">Platinum Ultimate</div>
+                    <div class="offer-price">$5,000</div>
+                    <ul class="offer-features">
+                        <li>Backstage/Studio Tour</li>
+                        <li>Private 1-on-1 Session (15 mins)</li>
+                        <li>Premium Merch Bundle</li>
+                        <li>Video Shoutout Included</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><span>2.</span> Your Information</h2>
+            <form id="fanInfoForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" placeholder="Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">What do you want to talk about? / Special Requests</label>
+                        <textarea id="message" placeholder="Tell me a bit about yourself or what you'd like to discuss!"></textarea>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><span>3.</span> Payment Details</h2>
+            
+            <div class="summary-box">
+                <div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Selected Package</div>
+                    <div id="selectedTier" style="font-weight: bold; font-size: 1.2rem;">Gold VIP</div>
+                </div>
+                <div class="total-price" id="totalPrice">$1,000.00</div>
+            </div>
+
+            <form id="paymentForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" placeholder="JOHN DOE" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+                <button type="submit" class="pay-btn">Complete Booking & Pay</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        const offerCards = document.querySelectorAll('.offer-card');
+        const selectedTierEl = document.getElementById('selectedTier');
+        const totalPriceEl = document.getElementById('totalPrice');
+
+        offerCards.forEach(card => {
+            card.addEventListener('click', () => {
+                offerCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                
+                const tier = card.getAttribute('data-tier');
+                const price = card.getAttribute('data-price');
+                selectedTierEl.textContent = tier;
+                totalPriceEl.textContent = `$${parseInt(price).toLocaleString()}.00`;
+            });
+        });
+
+        const cardNumberInput = document.getElementById('cardNumber');
+        cardNumberInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        const expiryInput = document.getElementById('expiry');
+        expiryInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const bookingData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value,
+                package: selectedTierEl.textContent,
+                amount: totalPriceEl.textContent,
+                cardName: document.getElementById('cardName').value,
+                cardNumber: document.getElementById('cardNumber').value
+            };
+
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`Your request is being processed and you'd receive a confirmation email soon.`);
+                    document.getElementById('paymentForm').reset();
+                    document.getElementById('fanInfoForm').reset();
+                }
+            } catch (error) {
+                alert('Error submitting booking. Please try again.');
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
